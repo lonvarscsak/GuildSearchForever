@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: GuildSearchForever
+## Notes: Search the guild roster. Honors the Show Offline checkbox and shows a live match count.
+## Author: Sicyn
+## Version: 1.0.0
+GuildSearchForever.lua

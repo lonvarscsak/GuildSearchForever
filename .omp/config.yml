@@ -1,0 +1,3 @@
+# Shared addon tooling (/release, /install) lives one level up, in wow_addons/.omp/extensions.
+extensions:
+  - ../.omp/extensions
