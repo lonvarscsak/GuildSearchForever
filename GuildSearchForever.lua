@@ -13,7 +13,16 @@ local function searchable(memberInfo)
 end
 
 local function matches(memberInfo, query)
-	return query == "" or searchable(memberInfo):find(query:lower(), 1, true) ~= nil
+	if query == "" then return true end
+	-- "X-Y" / "X - Y": filter by numeric level range (swap if reversed).
+	local lo, hi = query:match("^(%d+)%s*%-%s*(%d+)$")
+	if lo then
+		lo, hi = tonumber(lo), tonumber(hi)
+		if lo > hi then lo, hi = hi, lo end
+		local lvl = tonumber(memberInfo.level)
+		return lvl ~= nil and lvl >= lo and lvl <= hi
+	end
+	return searchable(memberInfo):find(query:lower(), 1, true) ~= nil
 end
 
 -- WoW wiring -------------------------------------------------------------
